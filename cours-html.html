@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours HTML Complet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide {
+            background: white;
+            width: 90%;
+            max-width: 1000px;
+            height: 85vh;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 60px;
+            display: none;
+            overflow-y: auto;
+            animation: fadeIn 0.5s;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #764ba2;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin: 20px 0 10px 0;
+        }
+
+        p, li {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: #e83e8c;
+            font-family: 'Courier New', monospace;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .example-box {
+            background: #f0f7ff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 2px solid #667eea;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f4f4f4;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        .center-text {
+            text-align: center;
+            font-size: 1.3em;
+            color: #666;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- Slide 1: Page de garde -->
+        <div class="slide active">
+            <div class="slide-number">1/15</div>
+            <h1>📚 Cours Complet HTML</h1>
+            <p class="center-text">Création de Pages Web</p>
+            <div style="text-align: center; margin-top: 80px;">
+                <p style="font-size: 1.5em; color: #667eea; font-weight: bold;">HTML - HyperText Markup Language</p>
+                <p style="margin-top: 30px; font-size: 1.2em;">Le langage de base du Web</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Introduction HTML -->
+        <div class="slide">
+            <div class="slide-number">2/15</div>
+            <h2>🌐 Qu'est-ce que HTML ?</h2>
+            <p><strong>HTML</strong> (HyperText Markup Language) est le langage standard pour créer des pages web.</p>
+            
+            <h3>Caractéristiques principales :</h3>
+            <ul>
+                <li><strong>Langage de balisage</strong> : utilise des balises pour structurer le contenu</li>
+                <li><strong>Non programmation</strong> : décrit la structure, pas la logique</li>
+                <li><strong>Interprété par les navigateurs</strong> : Chrome, Firefox, Safari, Edge...</li>
+                <li><strong>Standard W3C</strong> : maintenu par le World Wide Web Consortium</li>
+            </ul>
+
+            <div class="example-box">
+                <strong>💡 Important :</strong> HTML structure le contenu, CSS le stylise, JavaScript le rend interactif.
+            </div>
+        </div>
+
+        <!-- Slide 3: Structure de base -->
+        <div class="slide">
+            <div class="slide-number">3/15</div>
+            <h2>📄 Structure de Base d'un Document HTML</h2>
+            <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Titre de ma page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Contenu visible de la page --&gt;
+    &lt;h1&gt;Bienvenue sur mon site&lt;/h1&gt;
+    &lt;p&gt;Ceci est un paragraphe.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+            <h3>Explication :</h3>
+            <ul>
+                <li><code>&lt;!DOCTYPE html&gt;</code> : déclare le type de document</li>
+                <li><code>&lt;html&gt;</code> : balise racine</li>
+                <li><code>&lt;head&gt;</code> : métadonnées (non visibles)</li>
+                <li><code>&lt;body&gt;</code> : contenu visible de la page</li>
+            </ul>
+        </div>
+
+        <!-- Slide 4: Les balises -->
+        <div class="slide">
+            <div class="slide-number">4/15</div>
+            <h2>🏷️ Les Balises HTML</h2>
+            
+            <h3>Syntaxe :</h3>
+            <pre>&lt;nom-balise attribut="valeur"&gt;Contenu&lt;/nom-balise&gt;</pre>
+
+            <h3>Types de balises :</h3>
+            <table>
+                <tr>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Exemple</th>
+                </tr>
+                <tr>
+                    <td>Balises paires</td>
+                    <td>Ouverture + Fermeture</td>
+                    <td><code>&lt;p&gt;Texte&lt;/p&gt;</code></td>
+                </tr>
+                <tr>
+                    <td>Balises orphelines</td>
+                    <td>Auto-fermantes</td>
+                    <td><code>&lt;img src="photo.jpg"&gt;</code></td>
+                </tr>
+            </table>
+
+            <div class="example-box">
+                <strong>⚠️ Attention :</strong> Toujours fermer les balises dans le bon ordre !<br>
+                ❌ Incorrect : <code>&lt;p&gt;&lt;strong&gt;Texte&lt;/p&gt;&lt;/strong&gt;</code><br>
+                ✅ Correct : <code>&lt;p&gt;&lt;strong&gt;Texte&lt;/strong&gt;&lt;/p&gt;</code>
+            </div>
+        </div>
+
+        <!-- Slide 5: Titres et paragraphes -->
+        <div class="slide">
+            <div class="slide-number">5/15</div>
+            <h2>📝 Titres et Paragraphes</h2>
+            
+            <h3>Titres hiérarchiques (h1 à h6) :</h3>
+            <pre>&lt;h1&gt;Titre principal&lt;/h1&gt;
+&lt;h2&gt;Sous-titre&lt;/h2&gt;
+&lt;h3&gt;Sous-sous-titre&lt;/h3&gt;
+&lt;h4&gt;Titre niveau 4&lt;/h4&gt;
+&lt;h5&gt;Titre niveau 5&lt;/h5&gt;
+&lt;h6&gt;Titre niveau 6&lt;/h6&gt;</pre>
+
+            <h3>Paragraphes et sauts de ligne :</h3>
+            <pre>&lt;p&gt;Ceci est un paragraphe complet.&lt;/p&gt;
+
+&lt;p&gt;Premier ligne&lt;br&gt;
+Deuxième ligne dans le même paragraphe&lt;/p&gt;
+
+&lt;hr&gt; &lt;!-- Ligne horizontale --&gt;</pre>
+
+            <div class="example-box">
+                <strong>💡 Règle d'or :</strong> Un seul <code>&lt;h1&gt;</code> par page pour le SEO !
+            </div>
+        </div>
+
+        <!-- Slide 6: Formatage de texte -->
+        <div class="slide">
+            <div class="slide-number">6/15</div>
+            <h2>✍️ Formatage de Texte</h2>
+            
+            <table>
+                <tr>
+                    <th>Balise</th>
+                    <th>Fonction</th>
+                    <th>Exemple</th>
+                </tr>
+                <tr>
+                    <td><code>&lt;strong&gt;</code></td>
+                    <td>Texte important (gras)</td>
+                    <td><code>&lt;strong&gt;Important&lt;/strong&gt;</code></td>
+                </tr>
+                <tr>
+                    <td><code>&lt;em&gt;</code></td>
+                    <td>Emphase (italique)</td>
+                    <td><code>&lt;em&gt;Mis en valeur&lt;/em&gt;</code></td>
+                </tr>
+                <tr>
+                    <td><code>&lt;mark&gt;</code></td>
+                    <td>Texte surligné</td>
+                    <td><code>&lt;mark&gt;Surligné&lt;/mark&gt;</code></td>
+                </tr>
+                <tr>
+                    <td><code>&lt;small&gt;</code></td>
+                    <td>Texte petit</td>
+                    <td><code>&lt;small&gt;Petit texte&lt;/small&gt;</code></td>
+                </tr>
+                <tr>
+                    <td><code>&lt;del&gt;</code></td>
+                    <td>Texte barré</td>
+                    <td><code>&lt;del&gt;Supprimé&lt;/del&gt;</code></td>
+                </tr>
+                <tr>
+                    <td><code>&lt;ins&gt;</code></td>
+                    <td>Texte inséré</td>
+                    <td><code>&lt;ins&gt;Ajouté&lt;/ins&gt;</code></td>
+                </tr>
+                <tr>
+                    <td><code>&lt;sub&gt;</code></td>
+                    <td>Indice</td>
+                    <td><code>H&lt;sub&gt;2&lt;/sub&gt;O</code></td>
+                </tr>
+                <tr>
+                    <td><code>&lt;sup&gt;</code></td>
+                    <td>Exposant</td>
+                    <td><code>E=mc&lt;sup&gt;2&lt;/sup&gt;</code></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Slide 7: Listes -->
+        <div class="slide">
+            <div class="slide-number">7/15</div>
+            <h2>📋 Les Listes</h2>
+            
+            <h3>Liste non ordonnée (à puces) :</h3>
+            <pre>&lt;ul&gt;
+    &lt;li&gt;Premier élément&lt;/li&gt;
+    &lt;li&gt;Deuxième élément&lt;/li&gt;
+    &lt;li&gt;Troisième élément&lt;/li&gt;
+&lt;/ul&gt;</pre>
+
+            <h3>Liste ordonnée (numérotée) :</h3>
+            <pre>&lt;ol&gt;
+    &lt;li&gt;Première étape&lt;/li&gt;
+    &lt;li&gt;Deuxième étape&lt;/li&gt;
+    &lt;li&gt;Troisième étape&lt;/li&gt;
+&lt;/ol&gt;</pre>
+
+            <h3>Liste de définitions :</h3>
+            <pre>&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;Langage de balisage&lt;/dd&gt;
+    
+    &lt;dt&gt;CSS&lt;/dt&gt;
+    &lt;dd&gt;Feuilles de style&lt;/dd&gt;
+&lt;/dl&gt;</pre>
+        </div>
+
+        <!-- Slide 8: Liens -->
+        <div class="slide">
+            <div class="slide-number">8/15</div>
+            <h2>🔗 Les Liens Hypertextes</h2>
+            
+            <h3>Syntaxe de base :</h3>
+            <pre>&lt;a href="destination"&gt;Texte du lien&lt;/a&gt;</pre>
+
+            <h3>Types de liens :</h3>
+            <pre>&lt;!-- Lien externe --&gt;
+&lt;a href="https://www.google.com"&gt;Aller sur Google&lt;/a&gt;
+
+&lt;!-- Lien vers une autre page du site --&gt;
+&lt;a href="contact.html"&gt;Page Contact&lt;/a&gt;
+
+&lt;!-- Lien dans un nouvel onglet --&gt;
+&lt;a href="page.html" target="_blank"&gt;Nouvel onglet&lt;/a&gt;
+
+&lt;!-- Lien email --&gt;
+&lt;a href="mailto:contact@exemple.com"&gt;Nous contacter&lt;/a&gt;
+
+&lt;!-- Lien téléphone --&gt;
+&lt;a href="tel:+33123456789"&gt;Appeler&lt;/a&gt;
+
+&lt;!-- Ancre vers une section --&gt;
+&lt;a href="#section1"&gt;Aller à la section 1&lt;/a&gt;</pre>
+        </div>
+
+        <!-- Slide 9: Images -->
+        <div class="slide">
+            <div class="slide-number">9/15</div>
+            <h2>🖼️ Les Images</h2>
+            
+            <h3>Balise image :</h3>
+            <pre>&lt;img src="chemin/image.jpg" id="img" alt="Description de l'image"&gt;</pre>
+
+            <h3>Attributs importants :</h3>
+            <ul>
+                <li><code>src</code> : chemin de l'image (obligatoire)</li>
+                <li><code>alt</code> : texte alternatif (obligatoire pour l'accessibilité)</li>
+                <li><code>width</code> : largeur en pixels</li>
+                <li><code>height</code> : hauteur en pixels</li>
+                <li><code>title</code> : info-bulle au survol</li>
+            </ul>
+
+            <h3>Exemples :</h3>
+            <pre>&lt;!-- Image simple --&gt;
+&lt;img src="photo.jpg" alt="Photo de profil"&gt;
+
+&lt;!-- Image avec dimensions --&gt;
+&lt;img src="logo.png" alt="Logo" width="200" height="100"&gt;
+
+&lt;!-- Image cliquable --&gt;
+&lt;a href="page.html"&gt;
+    &lt;img src="banniere.jpg" alt="Bannière"&gt;
+&lt;/a&gt;</pre>
+        </div>
+
+        <!-- Slide 10: Tableaux -->
+        <div class="slide">
+            <div class="slide-number">10/15</div>
+            <h2>📊 Les Tableaux</h2>
+            
+            <pre>&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Nom&lt;/th&gt;
+            &lt;th&gt;Âge&lt;/th&gt;
+            &lt;th&gt;Ville&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Ahmed&lt;/td&gt;
+            &lt;td&gt;25&lt;/td&gt;
+            &lt;td&gt;Tunis&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Sara&lt;/td&gt;
+            &lt;td&gt;22&lt;/td&gt;
+            &lt;td&gt;Sfax&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</pre>
+
+            <h3>Balises principales :</h3>
+            <ul>
+                <li><code>&lt;table&gt;</code> : conteneur du tableau</li>
+                <li><code>&lt;tr&gt;</code> : ligne (table row)</li>
+                <li><code>&lt;th&gt;</code> : cellule d'en-tête</li>
+                <li><code>&lt;td&gt;</code> : cellule de données</li>
+                <li><code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code> : sections</li>
+            </ul>
+        </div>
+
+        <!-- Slide 11: Formulaires partie 1 -->
+        <div class="slide">
+            <div class="slide-number">11/15</div>
+            <h2>📝 Les Formulaires (1/2)</h2>
+            
+            <h3>Structure de base :</h3>
+            <pre>&lt;form action="traitement.php" method="POST"&gt;
+    &lt;label for="nom"&gt;Nom :&lt;/label&gt;
+    &lt;input type="text" id="nom" name="nom" required&gt;
+    
+    &lt;label for="email"&gt;Email :&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" required&gt;
+    
+    &lt;button type="submit"&gt;Envoyer&lt;/button&gt;
+&lt;/form&gt;</pre>
+
+            <h3>Types d'input principaux :</h3>
+            <ul>
+                <li><code>type="text"</code> : texte simple</li>
+                <li><code>type="email"</code> : adresse email</li>
+                <li><code>type="password"</code> : mot de passe</li>
+                <li><code>type="number"</code> : nombre</li>
+                <li><code>type="tel"</code> : téléphone</li>
+                <li><code>type="date"</code> : date</li>
+            </ul>
+        </div>
+
+        <!-- Slide 12: Formulaires partie 2 -->
+        <div class="slide">
+            <div class="slide-number">12/15</div>
+            <h2>📝 Les Formulaires (2/2)</h2>
+            
+            <h3>Boutons radio et cases à cocher :</h3>
+            <pre>&lt;!-- Boutons radio --&gt;
+&lt;input type="radio" id="homme" name="genre" value="homme"&gt;
+&lt;label for="homme"&gt;Homme&lt;/label&gt;
+
+&lt;input type="radio" id="femme" name="genre" value="femme"&gt;
+&lt;label for="femme"&gt;Femme&lt;/label&gt;
+
+&lt;!-- Cases à cocher --&gt;
+&lt;input type="checkbox" id="newsletter" name="newsletter"&gt;
+&lt;label for="newsletter"&gt;S'abonner à la newsletter&lt;/label&gt;</pre>
+
+            <h3>Zone de texte et liste déroulante :</h3>
+            <pre>&lt;!-- Zone de texte --&gt;
+&lt;textarea name="message" rows="5" cols="30"&gt;&lt;/textarea&gt;
+
+&lt;!-- Liste déroulante --&gt;
+&lt;select name="pays"&gt;
+    &lt;option value="tunisie"&gt;Tunisie&lt;/option&gt;
+    &lt;option value="france"&gt;France&lt;/option&gt;
+    &lt;option value="maroc"&gt;Maroc&lt;/option&gt;
+&lt;/select&gt;</pre>
+        </div>
+
+        <!-- Slide 13: Structure sémantique -->
+        <div class="slide">
+            <div class="slide-number">13/15</div>
+            <h2>🏗️ Structure Sémantique HTML5</h2>
+            
+            <pre>&lt;header&gt;
+    &lt;nav&gt;
+        &lt;a href="#accueil"&gt;Accueil&lt;/a&gt;
+        &lt;a href="#apropos"&gt;À propos&lt;/a&gt;
+        &lt;a href="#contact"&gt;Contact&lt;/a&gt;
+    &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+    &lt;section id="accueil"&gt;
+        &lt;article&gt;
+            &lt;h2&gt;Titre de l'article&lt;/h2&gt;
+            &lt;p&gt;Contenu de l'article...&lt;/p&gt;
+        &lt;/article&gt;
+    &lt;/section&gt;
+    
+    &lt;aside&gt;
+        &lt;h3&gt;Barre latérale&lt;/h3&gt;
+    &lt;/aside&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+    &lt;p&gt;&copy; 2024 Mon Site&lt;/p&gt;
+&lt;/footer&gt;</pre>
+        </div>
+
+        <!-- Slide 14: Classes et IDs -->
+        <div class="slide">
+            <div class="slide-number">14/15</div>
+            <h2>🎯 Classes et Identifiants</h2>
+            
+            <h3>Identifiants (id) :</h3>
+            <ul>
+                <li>Unique sur la page</li>
+                <li>Utilisé pour cibler un élément spécifique</li>
+            </ul>
+            <pre>&lt;div id="header"&gt;En-tête unique&lt;/div&gt;</pre>
+
+            <h3>Classes (class) :</h3>
+            <ul>
+                <li>Réutilisable plusieurs fois</li>
+                <li>Peut être appliquée à plusieurs éléments</li>
+            </ul>
+            <pre>&lt;p class="texte-important"&gt;Premier paragraphe&lt;/p&gt;
+&lt;p class="texte-important"&gt;Deuxième paragraphe&lt;/p&gt;</pre>
+
+            <h3>Plusieurs classes :</h3>
+            <pre>&lt;div class="carte produit featured"&gt;Contenu&lt;/div&gt;</pre>
+
+            <div class="example-box">
+                <strong>💡 Conseil :</strong> Utilisez des noms descriptifs en français ou en anglais (kebab-case recommandé)
+            </div>
+        </div>
+
+        <!-- Slide 15: Bonnes pratiques -->
+        <div class="slide">
+            <div class="slide-number">15/15</div>
+            <h2>✅ Bonnes Pratiques HTML</h2>
+            
+            <h3>Indentation et lisibilité :</h3>
+            <ul>
+                <li>Indenter le code (2 ou 4 espaces)</li>
+                <li>Une balise par ligne pour les blocs</li>
+                <li>Commenter les sections importantes</li>
+            </ul>
+
+            <h3>Sémantique :</h3>
+            <ul>
+                <li>Utiliser les balises sémantiques HTML5</li>
+                <li>Un seul <code>&lt;h1&gt;</code> par page</li>
+                <li>Respecter la hiérarchie des titres</li>
+            </ul>
+
+            <h3>Accessibilité :</h3>
+            <ul>
+                <li>Toujours mettre l'attribut <code>alt</code> sur les images</li>
+                <li>Utiliser <code>&lt;label&gt;</code> pour les champs de formulaire</li>
+                <li>Structurer avec des titres logiques</li>
+            </ul>
+
+            <h3>Performance :</h3>
+            <ul>
+                <li>Optimiser la taille des images</li>
+                <li>Minimiser le code en production</li>
+                <li>Valider le code HTML (validator.w3.org)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Précédent</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Suivant →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Navigation au clavier
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft' && currentSlide > 0) {
+                changeSlide(-1);
+            } else if (e.key === 'ArrowRight' && currentSlide < totalSlides - 1) {
+                changeSlide(1);
+            }
+        });
+
+        // Initialisation
+        document.getElementById('prevBtn').disabled = true;
+    </script>
+</body>
+</html>
